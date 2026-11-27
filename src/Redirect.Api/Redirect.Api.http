@@ -1,0 +1,6 @@
+@Redirect.Api_HostAddress = http://localhost:5073
+
+GET {{Redirect.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
