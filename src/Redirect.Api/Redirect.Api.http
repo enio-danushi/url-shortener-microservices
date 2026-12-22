@@ -1,0 +1,18 @@
+@Redirect.Api_HostAddress = http://localhost:5255
+@Redirect.Container_HostAddress = http://localhost:8081
+
+# Where the requests below go: the IDE copy now, the container from Step 4.6 on.
+@host = {{Redirect.Api_HostAddress}}
+# Paste a code you created with Links.Api.http.
+@code = paste-a-code-here
+
+GET {{host}}/health
+
+###
+
+# 302 with a Location header; 404 for an unknown code; 410 once the link is disabled.
+# Rider and VS Code read the next line and show the 302 itself; other editors may follow the redirect.
+# @no-redirect
+GET {{host}}/{{code}}
+
+###
