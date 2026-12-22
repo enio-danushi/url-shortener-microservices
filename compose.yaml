@@ -39,5 +39,25 @@ services:
       start_period: 30s
       start_interval: 2s
 
+  redirect:
+    build:
+      context: .
+      dockerfile: src/Redirect.Api/Dockerfile
+    image: shortener-redirect:dev
+    environment:
+      Links__BaseAddress: "http://links:8080"
+    ports:
+      - "8081:8080"
+    depends_on:
+      links:
+        condition: service_started # Redirect calls Links per request, not at startup
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+
 volumes:
   postgres-data:
